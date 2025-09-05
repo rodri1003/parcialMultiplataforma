@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buscador de Películas | OMDb</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1 class="app-title">Buscador de Películas</h1>
+
+    <form id="search-form" class="search">
+      <input
+        id="query"
+        type="text"
+        placeholder="Escribe un título… (p. ej. Whiplash)"
+        aria-label="Título de la película"
+        autocomplete="off"
+      />
+      <button type="submit">Buscar</button>
+    </form>
+
+    <section id="status" class="status" aria-live="polite"></section>
+
+    <article id="card" class="card hidden">
+      <header class="card-header">
+        <h2 id="movie-title">—</h2>
+        <span id="movie-year" class="pill">—</span>
+      </header>
+
+      <div class="card-body">
+        <img id="movie-poster" alt="Póster" />
+        <p id="movie-plot" class="plot"></p>
+      </div>
+    </article>
+  </main>
+
+  <template id="fallback-poster">
+    data:image/svg+xml;utf8,
+    <svg xmlns='http://www.w3.org/2000/svg' width='600' height='900'>
+      <rect width='100%' height='100%' fill='#e9eef5'/>
+      <text x='50%' y='50%' fill='#5a6270' font-size='36' text-anchor='middle' font-family='Arial'>
+        Sin póster
+      </text>
+    </svg>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

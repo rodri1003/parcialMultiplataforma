@@ -1,0 +1,114 @@
+/* ====== Modern Light & Aqua Theme ====== */
+:root{
+  --bg:#f5f7fa;
+  --bg-2:#ffffff;
+  --panel:#e9eef5;
+  --accent:#2cb1bc;   /* turquesa principal */
+  --accent-2:#4dd0e1; /* celeste suave */
+  --text:#1e1f25;
+  --muted:#5a6270;
+  --danger:#e63946;
+  --line:#d0d7e2;
+  --radius-xl: 18px;
+  --radius-lg: 12px;
+  --shadow: 0 8px 22px rgba(0,0,0,.08);
+  --ring: 0 0 0 3px rgba(44,177,188,.25);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, Segoe UI, Roboto, Arial;
+  color:var(--text);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  min-height:100dvh;
+}
+
+.container{width:min(980px, 92%); margin:48px auto}
+
+/* ====== Title ====== */
+.app-title{
+  margin:0 0 20px;
+  text-align:center;
+  font-size:clamp(22px,3vw,34px);
+  font-weight:800;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* ====== Search ====== */
+.search{
+  display:flex; gap:12px; margin-bottom:18px;
+}
+
+.search input{
+  flex:1; padding:12px 14px; border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  background:var(--bg-2); color:var(--text); outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.search input:focus{
+  border-color:var(--accent);
+  box-shadow: var(--ring);
+}
+.search button{
+  padding:12px 16px; border-radius:var(--radius-lg); border:none; cursor:pointer;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  color:#fff; font-weight:700; letter-spacing:.2px;
+  box-shadow:0 6px 14px rgba(44,177,188,.3);
+  transition:transform .08s ease, filter .2s ease;
+}
+.search button:hover{filter:brightness(1.05)}
+.search button:active{transform:translateY(1px)}
+
+/* ====== Status ====== */
+.status{min-height:24px; margin:6px 2px; color:var(--muted); font-size:.95rem}
+.status.error{color:var(--danger)}
+
+/* ====== Card ====== */
+.card{
+  background: var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  box-shadow: var(--shadow);
+}
+.hidden{display:none}
+
+.card-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 20px;
+  background: var(--panel);
+  border-bottom:1px solid var(--line);
+}
+.card-header h2{
+  margin:0; font-size:clamp(20px,2.5vw,28px); font-weight:700;
+}
+.pill{
+  background:var(--accent);
+  color:#fff; padding:6px 12px;
+  border-radius:999px; font-weight:600;
+  min-width:64px; text-align:center;
+}
+
+/* ====== Body ====== */
+.card-body{
+  display:grid; grid-template-columns: 240px 1fr; gap:20px; padding:20px;
+}
+.card-body img{
+  width:100%; aspect-ratio:2/3; object-fit:cover;
+  border-radius:var(--radius-lg); border:1px solid var(--line);
+  background:#f0f2f6;
+  box-shadow:0 6px 14px rgba(0,0,0,.08);
+}
+.plot{
+  margin:0; color:#333; line-height:1.6;
+}
+
+/* ====== Responsive ====== */
+@media (max-width:720px){
+  .card-body{grid-template-columns:1fr}
+}
